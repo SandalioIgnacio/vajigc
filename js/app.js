@@ -54,14 +54,42 @@
     llamar('apiPanel', [token], null, function (datos) {
       $('quien').textContent = datos.nombre + ' (' + datos.rol + ')';
       $('menu').textContent = '';
-      datos.modulos.forEach(function (nombre, i) {
+  
+      // Módulos permitidos exclusivamente para SUPERVISOR
+      var modulosSupervisor = [
+        'Dashboard',
+        'Registrar expediente',
+        'Seguimiento',
+        'Catálogos',
+        'Reportes'
+      ];
+  
+      // Filtrar módulos según el rol
+      var modulos = datos.modulos || [];
+  
+      if (datos.rol === 'SUPERVISOR') {
+        modulos = modulos.filter(function (nombre) {
+          return modulosSupervisor.indexOf(nombre) !== -1;
+        });
+      }
+  
+      // Construir el menú
+      modulos.forEach(function (nombre, i) {
         var b = document.createElement('button');
         b.type = 'button';
         b.textContent = nombre;
-        b.onclick = function () { abrirModulo(nombre, b); };
+  
+        b.onclick = function () {
+          abrirModulo(nombre, b);
+        };
+  
         $('menu').appendChild(b);
-        if (i === 0) abrirModulo(nombre, b);
+  
+        if (i === 0) {
+          abrirModulo(nombre, b);
+        }
       });
+  
       mostrar('vistaPanel');
     });
   }
