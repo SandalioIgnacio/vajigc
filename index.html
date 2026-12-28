@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#242732">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VAJIGC">
+  <title>VAJIGC</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <div>
+      <strong>VAJIGC</strong>
+      <span>Sistema Institucional de Gestión, Registro y Seguimiento Documental</span>
+    </div>
+    <div id="sesion" hidden>
+      <span id="quien"></span>
+      <button type="button" id="abrirCambio" class="secundario">Cambiar contraseña</button>
+      <button type="button" id="salir" class="secundario">Cerrar sesión</button>
+    </div>
+  </header>
+  <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main>
+    <section id="vistaBienvenida" class="tarjeta centro">
+      <h1>Bienvenido</h1>
+      <p>Sistema Institucional de Gestión, Registro y Seguimiento Documental.</p>
+      <button type="button" id="continuar">Continuar</button>
+    </section>
+
+    <section id="vistaSalida" class="tarjeta centro" hidden>
+      <h1>Hasta luego</h1>
+      <p>Su sesión se cerró correctamente.</p>
+      <button type="button" id="volver">Volver a ingresar</button>
+    </section>
+
+    <section id="vistaIngreso" class="tarjeta" hidden>
+      <h1>Iniciar sesión</h1>
+      <form id="formIngreso">
+        <label for="nickname">Usuario</label>
+        <input id="nickname" autocomplete="username" required maxlength="30">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+        <button type="submit">Iniciar sesión</button>
+      </form>
+      <p class="nota">Acceso solo para funcionarios autorizados. Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.</p>
+    </section>
+
+    <section id="vistaCambio" class="tarjeta" hidden>
+      <h1>Cambiar contraseña</h1>
+      <form id="formCambio">
+        <div id="campoNickname" hidden>
+          <label for="nuevoNickname">Elija su usuario definitivo</label>
+          <input id="nuevoNickname" maxlength="30" autocomplete="off">
+          <small>De 4 a 30 letras, números, puntos o guiones bajos.</small>
+        </div>
+        <label for="actual">Contraseña actual</label>
+        <input id="actual" type="password" required maxlength="128" autocomplete="current-password">
+        <label for="nueva">Contraseña nueva</label>
+        <input id="nueva" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+        <small>Mínimo 12 caracteres. Una frase es fácil de recordar.</small>
+        <label for="repetir">Repita la contraseña nueva</label>
+        <input id="repetir" type="password" required maxlength="128" autocomplete="new-password">
+        <button type="submit">Guardar</button>
+        <button type="button" id="cancelarCambio" class="secundario oscuro">Cancelar</button>
+      </form>
+    </section>
+
+    <div id="vistaPanel" hidden>
+      <nav id="menu" aria-label="Módulos"></nav>
+      <section id="vistaGeneral" class="tarjeta ancha">
+        <h1 id="tituloModulo"></h1>
+        <p id="textoModulo"></p>
+      </section>
+<section id="vistaFeriados" class="tarjeta ancha" hidden>
+  <h1>Administración de Feriados</h1>
+  <div class="filtros">
+    <label>País <select id="fPais"></select></label>
+    <label>Año <select id="fAnio"></select></label>
+    <label>Estado <select id="fEstado"></select></label>
+    <button type="button" id="fNuevo">Nuevo Feriado</button>
+    <button type="button" id="fHistorial" class="secundario oscuro">Ver historial</button>
+  </div>
+  <form id="fForm" hidden>
+    <input type="hidden" id="fId">
+    <p class="nota" id="fTituloForm"></p>
+    <label for="fFecha">Fecha</label><input type="date" id="fFecha" required>
+    <label for="fPaisForm">País</label><select id="fPaisForm" required></select>
+    <label for="fNombre">Feriado / referencia</label><input id="fNombre" required maxlength="150">
+    <label for="fEstadoForm">Estado</label><select id="fEstadoForm" required></select>
+    <label for="fObs">Observaciones</label><textarea id="fObs" rows="3" maxlength="500"></textarea>
+    <small>Si el feriado no es nacional, comience con «Regional», «Estatal» o «Cantonal»: no se aplicará al cálculo.</small>
+    <button type="submit">Guardar</button>
+    <button type="button" id="fCancelar" class="secundario oscuro">Cancelar</button>
+  </form>
+  <p id="fTotales" class="nota"></p>
+  <p id="fVacio" hidden>No existen feriados registrados para el país y gestión seleccionados. Puede incorporar nuevos registros mediante el botón Nuevo Feriado.</p>
+  <div class="tabla"><table id="fTabla"></table></div>
+  <div class="tabla"><table id="fTablaHistorial" hidden></table></div>
+</section>
+      <section id="vistaModulo" class="tarjeta ancha" hidden></section>
+    </div>
+
+    <p id="mensaje" role="alert" hidden></p>
+  </main>
+
+  <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
+  <footer>VAJIGC · Uso institucional</footer>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/feriados.js"></script>
+  <script src="js/modulos.js"></script>
+</body>
+</html>
